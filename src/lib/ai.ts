@@ -16,7 +16,10 @@ async function callGemini(system: string, user: string): Promise<string> {
   });
   if (!res.ok) throw new Error(`Gemini ${res.status}`);
   const j = await res.json();
-  const text = j?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("").trim();
+  const text = j?.candidates?.[0]?.content?.parts
+    ?.map((p: { text?: string }) => p.text ?? "")
+    .join("")
+    .trim();
   if (!text) throw new Error("Gemini: пустой ответ");
   return text;
 }
@@ -31,7 +34,10 @@ async function callGroq(system: string, user: string): Promise<string> {
       model: process.env.GROQ_MODEL || "llama-3.3-70b-versatile",
       temperature: 0.3,
       max_tokens: 400,
-      messages: [{ role: "system", content: system }, { role: "user", content: user }],
+      messages: [
+        { role: "system", content: system },
+        { role: "user", content: user },
+      ],
     }),
     signal: AbortSignal.timeout(15_000),
   });

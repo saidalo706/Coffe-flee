@@ -5,7 +5,8 @@ import { tgCall } from "@/lib/telegram";
 
 export async function POST(req: Request) {
   const want = process.env.TELEGRAM_WEBHOOK_SECRET;
-  if (want && req.headers.get("x-telegram-bot-api-secret-token") !== want) return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  if (want && req.headers.get("x-telegram-bot-api-secret-token") !== want)
+    return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const u = await req.json().catch(() => null);
   const msg = u?.message;
   const chatId = msg?.chat?.id;
@@ -24,7 +25,7 @@ export async function POST(req: Request) {
   } else if (text.startsWith("/start")) {
     await tgCall("sendMessage", {
       chat_id: chatId,
-      text: "Добро пожаловать в Oltin Dona. Откройте меню, часы работы и спросите ассистента.",
+      text: "Добро пожаловать в AMBER COFFEE. Откройте меню, часы работы и спросите ассистента.",
       reply_markup: site.startsWith("https://") ? { inline_keyboard: [[{ text: "Открыть кофейню", web_app: { url: site } }]] } : undefined,
     });
   }

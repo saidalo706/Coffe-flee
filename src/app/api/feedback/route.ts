@@ -27,7 +27,17 @@ export async function POST(req: Request) {
   const fb = await db().addFeedback({ name: p.data.name, phone, message: p.data.message, tgUser });
 
   await notifyAdmin(
-    [`<b>Новое сообщение с сайта #${fb.id}</b>`, p.data.name && `Имя: ${esc(p.data.name)}`, phone && `Телефон: ${formatPhone(phone)}`, tgUser && `Telegram: ${esc(tgUser)}`, "", esc(p.data.message)].filter((x) => x !== "" || true).filter(Boolean).join("\n"),
+    [
+      `<b>Новое сообщение с сайта #${fb.id}</b>`,
+      p.data.name && `Имя: ${esc(p.data.name)}`,
+      phone && `Телефон: ${formatPhone(phone)}`,
+      tgUser && `Telegram: ${esc(tgUser)}`,
+      "",
+      esc(p.data.message),
+    ]
+      .filter((x) => x !== "" || true)
+      .filter(Boolean)
+      .join("\n"),
   );
   return NextResponse.json({ ok: true });
 }

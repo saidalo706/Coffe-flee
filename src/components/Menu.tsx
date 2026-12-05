@@ -30,7 +30,11 @@ export default function Menu({ categories }: { categories: MenuCategory[] }) {
               }`}
             >
               {on && (
-                <motion.span layoutId="tab-pill" className="absolute inset-0 rounded-full bg-saffron" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
+                <motion.span
+                  layoutId="tab-pill"
+                  className="absolute inset-0 rounded-full bg-saffron"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                />
               )}
               <span className="relative">{c.name}</span>
             </button>
@@ -61,7 +65,11 @@ export default function Menu({ categories }: { categories: MenuCategory[] }) {
               <div>
                 <h3 className="font-sans text-lg font-semibold tracking-normal">
                   {item.name}
-                  {item.popular && <span className="ml-3 rounded-full bg-turquoise/15 px-2.5 py-0.5 align-middle text-xs font-semibold text-[#14696a]">Берут чаще всего</span>}
+                  {item.popular && (
+                    <span className="ml-3 rounded-full bg-turquoise/15 px-2.5 py-0.5 align-middle text-xs font-semibold text-[#14696a]">
+                      Берут чаще всего
+                    </span>
+                  )}
                 </h3>
                 <p className="mt-1 max-w-md text-[0.95rem] text-ink/70">{item.description}</p>
               </div>

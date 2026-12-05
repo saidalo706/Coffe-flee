@@ -85,14 +85,20 @@ export default function Hero({ title, text }: { title: string; text: string }) {
         <div>
           <h1 className="text-[clamp(2.4rem,7vw,5rem)] font-bold" aria-label={title}>
             {words.map((w, i) => (
-              <span key={i} className="mr-[0.25em] inline-block overflow-hidden align-bottom" aria-hidden>
-                <span className="hero-word inline-block">{w}</span>
+              <span key={i}>
+                {i > 0 && " "}
+                <span className="inline-block overflow-hidden align-bottom" aria-hidden>
+                  <span className="hero-word inline-block">{w}</span>
+                </span>
               </span>
             ))}
           </h1>
           <p className="hero-sub mt-6 max-w-[34rem] text-lg text-milk/85">{text}</p>
           <div className="hero-cta mt-9 flex flex-wrap gap-3">
-            <a href="#menu" className="rounded-full bg-saffron px-7 py-3.5 font-semibold text-ink transition-transform hover:-translate-y-0.5">
+            <a
+              href="#menu"
+              className="rounded-full bg-saffron px-7 py-3.5 font-semibold text-ink transition-transform hover:-translate-y-0.5"
+            >
               Смотреть меню
             </a>
             <a href="#visit" className="rounded-full border border-milk/40 px-7 py-3.5 font-semibold transition-colors hover:bg-milk/10">

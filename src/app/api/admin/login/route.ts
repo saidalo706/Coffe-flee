@@ -7,6 +7,12 @@ export async function POST(req: Request) {
   const b = await req.json().catch(() => null);
   if (!passwordOk(typeof b?.password === "string" ? b.password : "")) return NextResponse.json({ error: "bad_password" }, { status: 401 });
   const res = NextResponse.json({ ok: true });
-  res.cookies.set(COOKIE, makeToken(), { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 7 * 86400 });
+  res.cookies.set(COOKIE, makeToken(), {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 7 * 86400,
+  });
   return res;
 }

@@ -15,7 +15,7 @@ const onest = Onest({
 });
 
 export const metadata: Metadata = {
-  title: "Oltin Dona — кофейня в Ташкенте",
+  title: "AMBER COFFEE — кофейня в Ташкенте",
   description:
     "Свежеобжаренный кофе, домашняя выпечка и тихий двор на Мирабаде. Меню, часы работы и ассистент, который отвечает на вопросы.",
 };

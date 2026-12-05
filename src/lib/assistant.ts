@@ -37,7 +37,11 @@ export async function answerQuestion(message: string, sessionId: string): Promis
       const raw = await askLLM(await buildSystemPrompt(), message);
       const token = raw.trim().toUpperCase();
       if (token === "UNKNOWN" || token === "OFFTOPIC") {
-        result = { answer: token === "OFFTOPIC" ? "Я отвечаю только на вопросы о кофейне: меню, часы, адрес. Спросите о них." : NO_ANSWER, source: "fallback", qaId: null };
+        result = {
+          answer: token === "OFFTOPIC" ? "Я отвечаю только на вопросы о кофейне: меню, часы, адрес. Спросите о них." : NO_ANSWER,
+          source: "fallback",
+          qaId: null,
+        };
       } else {
         const saved = await store.saveQa({ question: message.trim(), answer: raw.trim(), source: "agent" });
         result = { answer: raw.trim(), source: "agent", qaId: saved.id };

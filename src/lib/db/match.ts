@@ -1,6 +1,11 @@
 /** Нормализация вопроса: нижний регистр, ё→е, без пунктуации, схлопнутые пробелы. */
 export function normalizeQuestion(q: string): string {
-  return q.toLowerCase().replace(/ё/g, "е").replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
+  return q
+    .toLowerCase()
+    .replace(/ё/g, "е")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function trigrams(s: string): Map<string, number> {
@@ -17,8 +22,11 @@ function trigrams(s: string): Map<string, number> {
 export function similarity(a: string, b: string): number {
   if (!a || !b) return 0;
   if (a === b) return 1;
-  const ta = trigrams(a), tb = trigrams(b);
-  let inter = 0, sa = 0, sb = 0;
+  const ta = trigrams(a),
+    tb = trigrams(b);
+  let inter = 0,
+    sa = 0,
+    sb = 0;
   for (const v of ta.values()) sa += v;
   for (const v of tb.values()) sb += v;
   for (const [k, v] of ta) inter += Math.min(v, tb.get(k) ?? 0);

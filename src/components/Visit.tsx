@@ -4,7 +4,12 @@ import { formatPhone } from "@/lib/format";
 import type { SiteContent } from "@/lib/content";
 
 function tashkentMinutes(): number {
-  const parts = new Intl.DateTimeFormat("ru-RU", { timeZone: "Asia/Tashkent", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+  const parts = new Intl.DateTimeFormat("ru-RU", {
+    timeZone: "Asia/Tashkent",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(new Date());
   const h = Number(parts.find((p) => p.type === "hour")?.value ?? 0) % 24;
   const m = Number(parts.find((p) => p.type === "minute")?.value ?? 0);
   return h * 60 + m;
@@ -36,7 +41,9 @@ export default function Visit({ content }: { content: SiteContent }) {
           <ul className="mt-6 space-y-1">
             {content.phones.map((p) => (
               <li key={p}>
-                <a className="underline decoration-saffron decoration-2 underline-offset-4" href={`tel:+${p}`}>{formatPhone(p)}</a>
+                <a className="underline decoration-saffron decoration-2 underline-offset-4" href={`tel:+${p}`}>
+                  {formatPhone(p)}
+                </a>
               </li>
             ))}
           </ul>

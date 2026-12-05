@@ -1,8 +1,32 @@
 import type { MenuCategory, MenuItem, SiteContent } from "@/lib/content";
 
-export type Qa = { id: number; question: string; questionNorm: string; answer: string; source: "admin" | "agent"; hits: number; createdAt: string; updatedAt: string };
-export type ChatMessage = { id: number; sessionId: string; role: "user" | "assistant"; text: string; qaId: number | null; createdAt: string };
-export type Feedback = { id: number; name: string; phone: string; message: string; status: "new" | "read"; tgUser: string; createdAt: string };
+export type Qa = {
+  id: number;
+  question: string;
+  questionNorm: string;
+  answer: string;
+  source: "admin" | "agent";
+  hits: number;
+  createdAt: string;
+  updatedAt: string;
+};
+export type ChatMessage = {
+  id: number;
+  sessionId: string;
+  role: "user" | "assistant";
+  text: string;
+  qaId: number | null;
+  createdAt: string;
+};
+export type Feedback = {
+  id: number;
+  name: string;
+  phone: string;
+  message: string;
+  status: "new" | "read";
+  tgUser: string;
+  createdAt: string;
+};
 export type MenuItemFull = MenuItem & { categoryId: number; available: boolean; sort: number };
 
 export interface Store {
@@ -12,7 +36,16 @@ export interface Store {
   getMenu(includeHidden?: boolean): Promise<MenuCategory[]>;
   saveCategory(c: { id?: number; name: string; sort?: number }): Promise<number>;
   deleteCategory(id: number): Promise<void>;
-  saveItem(i: { id?: number; categoryId: number; name: string; description: string; priceUzs: number; popular?: boolean; available?: boolean; sort?: number }): Promise<number>;
+  saveItem(i: {
+    id?: number;
+    categoryId: number;
+    name: string;
+    description: string;
+    priceUzs: number;
+    popular?: boolean;
+    available?: boolean;
+    sort?: number;
+  }): Promise<number>;
   deleteItem(id: number): Promise<void>;
 
   listQa(): Promise<Qa[]>;
