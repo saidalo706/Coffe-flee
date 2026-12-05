@@ -6,6 +6,7 @@ test("главная: hero, меню и цены в сумах", async ({ page }
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Кофе обжарен сегодня утром");
   await expect(page.getByText("18 000 сум").first()).toBeVisible();
   await expect(page.locator("body")).not.toContainText("$");
+  await expect(page.locator("video[poster]")).toHaveAttribute("src", "/video/amber-pour.mp4");
   await page.getByRole("tab", { name: "Выпечка" }).click();
   await expect(page.getByText("Самса с сыром")).toBeVisible();
   await expect(page.getByText("15 000 сум")).toBeVisible();

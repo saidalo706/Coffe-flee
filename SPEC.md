@@ -4,9 +4,11 @@
 Next.js (App Router, TypeScript) · Tailwind CSS · GSAP (ScrollTrigger, hero-таймлайн) · motion (интерактив: чат, табы, модалки) · Neon Postgres (`@neondatabase/serverless`, `neonctl`) · Gemini / Groq через REST · Telegram Bot API · Playwright · ESLint · Prettier.
 
 ## Дизайн-система (frontend-design)
-- Палитра: Чернила #0E2A47, Бирюза майолики #2BA3A0, Шафран #F2B632, Молоко #F4F7F6, Обжарка #3B2418.
-- Шрифты: Unbounded (заголовки), Onest (текст) — оба с кириллицей.
-- Одна «громкая» точка: чашка с паром и стекающей струёй кофе в hero. Остальное спокойно.
+- Палитра (v2, «янтарь»): Умбр #2B1508, Янтарь #F4A21B, Мёд #FFD27A, Пар #EAF0EF, Глазурь #0F6B6B.
+- Шрифты: Geologica 800 (заголовки), Onest (текст) — оба с кириллицей.
+- Одна «громкая» точка: видео в арке (форма портала), отрендеренное в Remotion: стакан наполняется янтарным кофе. Остальное спокойно.
+- Видео: `video/` (Remotion, композиция AmberPour 1080x1350, 30 fps, 6 с) → `public/video/amber-pour.mp4` + постер. Рендер: `cd video && npx remotion render AmberPour out/amber-pour.mp4 --crf=28`. Навык: `.claude/skills/remotion-best-practices`.
+- Плавный скролл Lenis (выключен при reduced motion), синхронизирован с ScrollTrigger.
 - Без шаблонов: нет кремово-терракотовой схемы, нет eyebrow в КАПСЕ над каждым заголовком, нет одинаковых карточек с тенью.
 - Тексты проверяются навыком `unslop`.
 

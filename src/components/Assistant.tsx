@@ -66,7 +66,7 @@ export default function Assistant() {
             exit={{ opacity: 0, y: 16, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 380, damping: 30 }}
             style={{ transformOrigin: "bottom right" }}
-            className="flex h-[min(34rem,calc(100svh-6.5rem))] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl bg-milk shadow-[0_20px_60px_-12px_rgb(14_42_71/0.55)]"
+            className="flex h-[min(34rem,calc(100svh-6.5rem))] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl bg-milk shadow-[0_20px_60px_-12px_rgb(43_21_8/0.55)]"
           >
             <header className="flex items-center justify-between bg-ink px-5 py-4 text-milk">
               <div>
@@ -158,7 +158,7 @@ export default function Assistant() {
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ type: "spring", delay: 1.2 }}
-        className="relative grid h-16 w-16 place-items-center rounded-full bg-saffron text-ink shadow-[0_10px_30px_-6px_rgb(14_42_71/0.6)]"
+        className="relative grid h-16 w-16 place-items-center rounded-full bg-saffron text-ink shadow-[0_10px_30px_-6px_rgb(43_21_8/0.6)]"
       >
         {!open && <span className="absolute inset-0 animate-ping rounded-full bg-saffron/60 [animation-duration:2.6s]" aria-hidden />}
         <svg

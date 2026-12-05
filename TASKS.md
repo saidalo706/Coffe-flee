@@ -50,8 +50,14 @@
 - [x] 7.3 Кнопка меню бота
 
 ### Этап 8. Качество
-- [ ] 8.1 Playwright e2e
-- [ ] 8.2 ESLint, Prettier, typecheck
-- [ ] 8.3 Production build
+- [x] 8.1 Playwright e2e
+- [x] 8.2 ESLint, Prettier, typecheck
+- [x] 8.3 Production build
 - [ ] 8.4 Проверка в Playwright вручную, мобильный вьюпорт
 - [ ] 8.5 README и финальный коммит
+
+### Этап 9. Редизайн (Remotion)
+- [x] 9.1 Навык remotion-best-practices подключён локально
+- [x] 9.2 Видео AmberPour в Remotion, рендер mp4 и постер
+- [x] 9.3 Палитра «янтарь», шрифт Geologica, hero с видео в арке, Lenis
+- [ ] 9.4 Закрепить hero с зумом, переходы между страницами, шейдерный фон (по желанию)

@@ -26,8 +26,8 @@ export default function TelegramInit() {
     if (!wa || !wa.initData) return;
     wa.ready();
     wa.expand();
-    wa.setHeaderColor?.("#0e2a47");
-    wa.setBackgroundColor?.("#f4f7f6");
+    wa.setHeaderColor?.("#2b1508");
+    wa.setBackgroundColor?.("#eaf0ee");
     document.documentElement.classList.add("tg-app");
   }, []);
   return null;

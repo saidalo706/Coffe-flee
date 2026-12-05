@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #0e2a47;
-  --turquoise: #2ba3a0;
-  --saffron: #f2b632;
-  --milk: #f4f7f6;
-  --roast: #3b2418;
-  --ink-soft: #1b4168;
-  --line: rgb(14 42 71 / 0.14);
+  --ink: #2b1508;
+  --turquoise: #0f6b6b;
+  --saffron: #f4a21b;
+  --milk: #eaf0ee;
+  --roast: #1d0e05;
+  --ink-soft: #4a2a14;
+  --line: rgb(43 21 8 / 0.14);
 }
 
 @theme inline {
@@ -16,12 +16,19 @@
   --color-saffron: var(--saffron);
   --color-milk: var(--milk);
   --color-roast: var(--roast);
-  --font-display: var(--font-unbounded), system-ui, sans-serif;
+  --font-display: var(--font-geologica), system-ui, sans-serif;
   --font-sans: var(--font-onest), system-ui, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
@@ -36,6 +43,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
+  font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.05;
 }

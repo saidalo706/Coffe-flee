@@ -9,6 +9,7 @@ import Story from "@/components/Story";
 import Visit from "@/components/Visit";
 import { db } from "@/lib/db";
 import TelegramInit from "@/components/TelegramInit";
+import SmoothScroll from "@/components/SmoothScroll";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +29,7 @@ export default async function Home() {
       <Footer name={c.name} instagram={c.instagram} />
       <Assistant />
       <TelegramInit />
+      <SmoothScroll />
     </>
   );
 }

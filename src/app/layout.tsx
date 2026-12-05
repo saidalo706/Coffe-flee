@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Onest, Unbounded } from "next/font/google";
+import { Geologica, Onest } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
-const unbounded = Unbounded({
-  variable: "--font-unbounded",
+const geologica = Geologica({
+  variable: "--font-geologica",
   subsets: ["latin", "cyrillic"],
-  weight: ["500", "700"],
+  weight: ["800"],
 });
 
 const onest = Onest({
@@ -21,14 +21,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e2a47",
+  themeColor: "#2b1508",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`${unbounded.variable} ${onest.variable} h-full antialiased`}>
+    <html lang="ru" suppressHydrationWarning className={`${geologica.variable} ${onest.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <Script src="https://telegram.org/js/telegram-web-app.js" strategy="beforeInteractive" />
         {children}
