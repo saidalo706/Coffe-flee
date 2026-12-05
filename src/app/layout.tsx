@@ -1,0 +1,34 @@
+import type { Metadata, Viewport } from "next";
+import { Onest, Unbounded } from "next/font/google";
+import "./globals.css";
+
+const unbounded = Unbounded({
+  variable: "--font-unbounded",
+  subsets: ["latin", "cyrillic"],
+  weight: ["500", "700"],
+});
+
+const onest = Onest({
+  variable: "--font-onest",
+  subsets: ["latin", "cyrillic"],
+});
+
+export const metadata: Metadata = {
+  title: "Oltin Dona — кофейня в Ташкенте",
+  description:
+    "Свежеобжаренный кофе, домашняя выпечка и тихий двор на Мирабаде. Меню, часы работы и ассистент, который отвечает на вопросы.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0e2a47",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ru" className={`${unbounded.variable} ${onest.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">{children}</body>
+    </html>
+  );
+}
