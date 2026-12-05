@@ -1,0 +1,75 @@
+"use client";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { formatUzs } from "@/lib/format";
+import type { MenuCategory } from "@/lib/content";
+
+export default function Menu({ categories }: { categories: MenuCategory[] }) {
+  const [active, setActive] = useState(categories[0]?.id);
+  const current = categories.find((c) => c.id === active) ?? categories[0];
+  if (!current) return null;
+
+  return (
+    <section id="menu" className="mx-auto max-w-6xl scroll-mt-16 px-5 py-24">
+      <h2 className="max-w-xl text-[clamp(2rem,5vw,3.4rem)] font-bold">Меню</h2>
+      <p className="mt-3 max-w-lg text-ink/75">Цены указаны в сумах. Молоко можно заменить на овсяное или миндальное, это 4 000 сум.</p>
+
+      <div role="tablist" aria-label="Категории меню" className="mt-10 flex flex-wrap gap-2">
+        {categories.map((c) => {
+          const on = c.id === current.id;
+          return (
+            <button
+              key={c.id}
+              role="tab"
+              id={`tab-${c.id}`}
+              aria-selected={on}
+              aria-controls={`panel-${c.id}`}
+              onClick={() => setActive(c.id)}
+              className={`relative rounded-full px-5 py-2.5 text-[0.95rem] font-semibold transition-colors ${
+                on ? "text-ink" : "text-ink/70 hover:text-ink"
+              }`}
+            >
+              {on && (
+                <motion.span layoutId="tab-pill" className="absolute inset-0 rounded-full bg-saffron" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
+              )}
+              <span className="relative">{c.name}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <AnimatePresence mode="wait">
+        <motion.ul
+          key={current.id}
+          id={`panel-${current.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${current.id}`}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0, transition: { duration: 0.12 } }}
+          className="mt-8 divide-y divide-ink/15 border-y border-ink/15"
+        >
+          {current.items.map((item, i) => (
+            <motion.li
+              key={item.id}
+              initial={{ opacity: 0, x: -14 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: i * 0.05, duration: 0.35, ease: "easeOut" }}
+              whileHover={{ x: 6 }}
+              className="flex items-baseline justify-between gap-6 py-5"
+            >
+              <div>
+                <h3 className="font-sans text-lg font-semibold tracking-normal">
+                  {item.name}
+                  {item.popular && <span className="ml-3 rounded-full bg-turquoise/15 px-2.5 py-0.5 align-middle text-xs font-semibold text-[#14696a]">Берут чаще всего</span>}
+                </h3>
+                <p className="mt-1 max-w-md text-[0.95rem] text-ink/70">{item.description}</p>
+              </div>
+              <span className="shrink-0 font-display text-base font-medium">{formatUzs(item.priceUzs)}</span>
+            </motion.li>
+          ))}
+        </motion.ul>
+      </AnimatePresence>
+    </section>
+  );
+}
