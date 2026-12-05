@@ -61,3 +61,11 @@
 - [x] 9.2 Видео AmberPour в Remotion, рендер mp4 и постер
 - [x] 9.3 Палитра «янтарь», шрифт Geologica, hero с видео в арке, Lenis
 - [ ] 9.4 Закрепить hero с зумом, переходы между страницами, шейдерный фон (по желанию)
+
+### Этап 10. Редизайн по taste, видео, SEO и UX
+- [x] 10.1 Навык design-taste-frontend (Leonxlnx/taste-skill) подключён локально, Stop-хук удалён
+- [x] 10.2 Видео с YouTube в hero (public/video/hero.mp4), ролик Remotion перенесён в блок «О нас»
+- [x] 10.3 Светлый плоский дизайн, мобильное меню, кнопка «Позвонить», пропуск навигации
+- [x] 10.4 SEO: metadata, Open Graph, canonical, JSON-LD (CafeOrCoffeeShop, WebSite, FAQPage), sitemap, robots, manifest, 404
+- [x] 10.5 Блок «Частые вопросы» из базы Q&A (админка)
+- [x] 10.6 e2e на SEO и UX

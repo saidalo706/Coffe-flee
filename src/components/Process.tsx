@@ -45,8 +45,10 @@ export default function Process() {
   }, []);
 
   return (
-    <section ref={root} id="process" className="mx-auto max-w-6xl scroll-mt-16 px-5 py-24">
-      <h2 className="max-w-xl text-[clamp(2rem,5vw,3.4rem)] font-bold">Четыре шага до вашей чашки</h2>
+    <section ref={root} id="process" aria-labelledby="process-title" className="mx-auto max-w-6xl scroll-mt-16 px-5 py-24">
+      <h2 id="process-title" className="max-w-xl text-[clamp(2rem,5vw,3.4rem)] font-bold">
+        Четыре шага до вашей чашки
+      </h2>
       <ol className="steps relative mt-14 space-y-12 pl-12">
         <span className="absolute left-[11px] top-2 h-[calc(100%-1rem)] w-[3px] rounded bg-ink/10" aria-hidden />
         <span className="line-fill absolute left-[11px] top-2 h-[calc(100%-1rem)] w-[3px] rounded bg-saffron" aria-hidden />

@@ -6,7 +6,7 @@ test("главная: hero, меню и цены в сумах", async ({ page }
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Кофе обжарен сегодня утром");
   await expect(page.getByText("18 000 сум").first()).toBeVisible();
   await expect(page.locator("body")).not.toContainText("$");
-  await expect(page.locator("video[poster]")).toHaveAttribute("src", "/video/amber-pour.mp4");
+  await expect(page.locator("video[poster]").first()).toHaveAttribute("src", "/video/hero.mp4");
   await page.getByRole("tab", { name: "Выпечка" }).click();
   await expect(page.getByText("Самса с сыром")).toBeVisible();
   await expect(page.getByText("15 000 сум")).toBeVisible();
@@ -40,7 +40,7 @@ test("ассистент закреплён справа внизу и отве�
 
   await toggle.click();
   await ask(page, "Во сколько вы открыты?");
-  await expect(page.getByText("с 08:00 до 23:00")).toBeVisible();
+  await expect(page.getByRole("dialog").getByText("с 08:00 до 23:00")).toBeVisible();
 });
 
 test("неизвестный вопрос уходит агенту и сохраняется в базе", async ({ page, request }) => {

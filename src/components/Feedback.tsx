@@ -36,11 +36,13 @@ export default function Feedback() {
   }
 
   const field =
-    "mt-1.5 w-full rounded-xl border border-ink/25 bg-white px-4 py-3 outline-none transition-shadow focus:border-turquoise focus:shadow-[0_0_0_3px_rgb(43_163_160/0.3)]";
+    "mt-1.5 w-full rounded-none border border-ink/25 bg-white px-4 py-3 outline-none transition-shadow focus:border-turquoise focus:shadow-[0_0_0_3px_rgb(43_163_160/0.3)]";
 
   return (
-    <section id="feedback" className="mx-auto max-w-3xl scroll-mt-16 px-5 py-24">
-      <h2 className="text-[clamp(2rem,5vw,3.4rem)] font-bold">Расскажите, как всё прошло</h2>
+    <section id="feedback" aria-labelledby="feedback-title" className="mx-auto max-w-3xl scroll-mt-16 px-5 py-24">
+      <h2 id="feedback-title" className="text-[clamp(2rem,5vw,3.4rem)] font-bold">
+        Расскажите, как всё прошло
+      </h2>
       <p className="mt-3 text-ink/75">Отзыв, идея или вопрос. Сообщение сразу попадает к управляющему.</p>
       <AnimatePresence mode="wait">
         {state === "done" ? (
@@ -49,7 +51,7 @@ export default function Feedback() {
             role="status"
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="mt-10 rounded-2xl bg-turquoise/15 p-6 text-lg font-semibold"
+            className="mt-10 bg-turquoise/15 p-6 text-lg font-semibold"
           >
             Спасибо, сообщение отправлено. Если оставили номер, мы перезвоним.
           </motion.p>
@@ -91,7 +93,7 @@ export default function Feedback() {
             <motion.button
               whileTap={{ scale: 0.97 }}
               disabled={state === "sending"}
-              className="justify-self-start rounded-full bg-ink px-8 py-3.5 font-semibold text-milk transition-colors hover:bg-ink-soft disabled:opacity-60"
+              className="justify-self-start btn bg-ink px-8 py-3.5 font-semibold text-milk transition-colors hover:bg-ink-soft disabled:opacity-60"
             >
               {state === "sending" ? "Отправляем…" : "Отправить сообщение"}
             </motion.button>

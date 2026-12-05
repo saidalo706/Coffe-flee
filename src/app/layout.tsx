@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geologica, Onest } from "next/font/google";
 import Script from "next/script";
+import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const geologica = Geologica({
@@ -15,9 +16,24 @@ const onest = Onest({
 });
 
 export const metadata: Metadata = {
-  title: "AMBER COFFEE — кофейня в Ташкенте",
+  metadataBase: new URL(siteUrl),
+  title: { default: "AMBER COFFEE — кофейня в Ташкенте: меню, цены в сумах, часы работы", template: "%s | AMBER COFFEE" },
   description:
-    "Свежеобжаренный кофе, домашняя выпечка и тихий двор на Мирабаде. Меню, часы работы и ассистент, который отвечает на вопросы.",
+    "AMBER COFFEE: свежеобжаренный кофе, домашняя выпечка и тихий двор на Мирабаде в Ташкенте. Меню с ценами в сумах, часы работы, адрес и ассистент, который отвечает на вопросы.",
+  keywords: ["кофейня Ташкент", "кофе Ташкент", "обжарка кофе", "AMBER COFFEE", "Мирабад", "меню кофейни"],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "ru_RU",
+    url: "/",
+    siteName: "AMBER COFFEE",
+    title: "AMBER COFFEE — кофейня в Ташкенте",
+    description: "Свежая обжарка каждое утро, домашняя выпечка, меню с ценами в сумах.",
+    images: [{ url: "/video/amber-poster.png", width: 1080, height: 1350, alt: "Стакан янтарного кофе, AMBER COFFEE" }],
+  },
+  twitter: { card: "summary_large_image", title: "AMBER COFFEE — кофейня в Ташкенте", images: ["/video/amber-poster.png"] },
+  robots: { index: true, follow: true },
+  formatDetection: { telephone: true },
 };
 
 export const viewport: Viewport = {
@@ -31,6 +47,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ru" suppressHydrationWarning className={`${geologica.variable} ${onest.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <Script src="https://telegram.org/js/telegram-web-app.js" strategy="beforeInteractive" />
+        <a href="#main" className="skip-link">
+          К содержимому
+        </a>
         {children}
       </body>
     </html>

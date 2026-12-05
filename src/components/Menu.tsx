@@ -10,8 +10,10 @@ export default function Menu({ categories }: { categories: MenuCategory[] }) {
   if (!current) return null;
 
   return (
-    <section id="menu" className="mx-auto max-w-6xl scroll-mt-16 px-5 py-24">
-      <h2 className="max-w-xl text-[clamp(2rem,5vw,3.4rem)] font-bold">Меню</h2>
+    <section id="menu" aria-labelledby="menu-title" className="mx-auto max-w-6xl scroll-mt-16 px-5 py-24">
+      <h2 id="menu-title" className="max-w-xl text-[clamp(2rem,5vw,3.4rem)] font-bold">
+        Меню
+      </h2>
       <p className="mt-3 max-w-lg text-ink/75">Цены указаны в сумах. Молоко можно заменить на овсяное или миндальное, это 4 000 сум.</p>
 
       <div role="tablist" aria-label="Категории меню" className="mt-10 flex flex-wrap gap-2">
@@ -25,14 +27,14 @@ export default function Menu({ categories }: { categories: MenuCategory[] }) {
               aria-selected={on}
               aria-controls={`panel-${c.id}`}
               onClick={() => setActive(c.id)}
-              className={`relative rounded-full px-5 py-2.5 text-[0.95rem] font-semibold transition-colors ${
+              className={`relative rounded-none px-5 py-2.5 text-[0.95rem] font-semibold transition-colors ${
                 on ? "text-ink" : "text-ink/70 hover:text-ink"
               }`}
             >
               {on && (
                 <motion.span
                   layoutId="tab-pill"
-                  className="absolute inset-0 rounded-full bg-saffron"
+                  className="absolute inset-0 rounded-none bg-saffron"
                   transition={{ type: "spring", stiffness: 420, damping: 34 }}
                 />
               )}
@@ -66,7 +68,7 @@ export default function Menu({ categories }: { categories: MenuCategory[] }) {
                 <h3 className="font-sans text-lg font-semibold tracking-normal">
                   {item.name}
                   {item.popular && (
-                    <span className="ml-3 rounded-full bg-turquoise/15 px-2.5 py-0.5 align-middle text-xs font-semibold text-[#14696a]">
+                    <span className="ml-3 rounded-none bg-turquoise/15 px-2.5 py-0.5 align-middle text-xs font-semibold text-[#14696a]">
                       Берут чаще всего
                     </span>
                   )}

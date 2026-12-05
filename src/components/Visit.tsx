@@ -32,12 +32,32 @@ export default function Visit({ content }: { content: SiteContent }) {
   }, [content.hours.from, content.hours.to]);
 
   return (
-    <section id="visit" className="scroll-mt-16 bg-ink text-milk">
+    <section id="visit" aria-labelledby="visit-title" className="scroll-mt-16 bg-turquoise text-milk">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 md:grid-cols-2">
         <div>
-          <h2 className="text-[clamp(2rem,5vw,3.4rem)] font-bold">Как нас найти</h2>
+          <h2 id="visit-title" className="text-[clamp(2rem,5vw,3.4rem)] font-bold">
+            Как нас найти
+          </h2>
           <p className="mt-6 text-lg">{content.address}</p>
-          <p className="mt-2 text-milk/70">Вход со двора, синяя дверь рядом с чайханой.</p>
+          <p className="mt-2 text-milk/85">Вход со двора, синяя дверь рядом с чайханой.</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              className="btn bg-saffron px-5 py-3 font-semibold text-ink"
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(content.address)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Открыть на карте
+            </a>
+            <a
+              className="btn border-2 border-milk px-5 py-3 font-semibold"
+              href={`https://yandex.uz/maps/?text=${encodeURIComponent(content.address)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Яндекс Карты
+            </a>
+          </div>
           <ul className="mt-6 space-y-1">
             {content.phones.map((p) => (
               <li key={p}>
@@ -48,18 +68,18 @@ export default function Visit({ content }: { content: SiteContent }) {
             ))}
           </ul>
         </div>
-        <div className="rounded-3xl border border-milk/20 p-8">
+        <div className="border-2 border-milk p-8">
           <p className="flex items-center gap-3 text-lg font-semibold" aria-live="polite">
-            <span className={`relative inline-block h-3 w-3 rounded-full ${open ? "bg-turquoise" : "bg-milk/40"}`}>
-              {open && <span className="absolute inset-0 animate-ping rounded-full bg-turquoise" />}
+            <span className={`relative inline-block h-3 w-3 rounded-full ${open ? "bg-saffron" : "bg-milk/50"}`}>
+              {open && <span className="absolute inset-0 animate-ping rounded-full bg-saffron" />}
             </span>
             {open === null ? "Проверяем часы…" : open ? "Открыто сейчас" : "Сейчас закрыто"}
           </p>
-          <p className="mt-6 text-milk/70">{content.hours.days}</p>
+          <p className="mt-6 text-milk/85">{content.hours.days}</p>
           <p className="font-display text-4xl font-bold">
             {content.hours.from}–{content.hours.to}
           </p>
-          <p className="mt-4 text-sm text-milk/60">Время ташкентское (UTC+5).</p>
+          <p className="mt-4 text-sm text-milk/80">Время ташкентское (UTC+5).</p>
         </div>
       </div>
     </section>
