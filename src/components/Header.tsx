@@ -12,18 +12,19 @@ const links = [
   { href: "#feedback", label: "Написать" },
 ];
 
-export default function Header({ name, phone }: { name: string; phone: string }) {
+export default function Header({ name, phone, home = true }: { name: string; phone: string; home?: boolean }) {
+  const base = home ? "" : "/";
   const [open, setOpen] = useState(false);
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-ink/10 bg-milk/95 text-ink backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
-        <a href="#top" className="text-lg tracking-tight" style={{ fontFamily: "var(--font-display)", fontWeight: 800 }}>
+        <a href={home ? "#top" : "/"} className="text-lg tracking-tight" style={{ fontFamily: "var(--font-display)", fontWeight: 800 }}>
           {name}
         </a>
         <nav aria-label="Основная навигация" className="hidden gap-6 text-[0.95rem] lg:flex">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="link-draw">
+            <a key={l.href} href={base + l.href} className="link-draw">
               {l.label}
             </a>
           ))}
@@ -68,7 +69,11 @@ export default function Header({ name, phone }: { name: string; phone: string })
             <ul className="mx-auto max-w-6xl px-5 py-3">
               {links.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} onClick={() => setOpen(false)} className="block border-b border-ink/10 py-3.5 text-lg font-semibold">
+                  <a
+                    href={base + l.href}
+                    onClick={() => setOpen(false)}
+                    className="block border-b border-ink/10 py-3.5 text-lg font-semibold"
+                  >
                     {l.label}
                   </a>
                 </li>

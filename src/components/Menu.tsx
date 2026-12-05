@@ -80,6 +80,9 @@ export default function Menu({ categories }: { categories: MenuCategory[] }) {
           ))}
         </motion.ul>
       </AnimatePresence>
+      <a href="/menu" className="btn mt-10 border-2 border-ink px-7 py-3.5 font-semibold">
+        Полное меню на отдельной странице
+      </a>
     </section>
   );
 }

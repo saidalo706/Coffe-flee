@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geologica, Onest } from "next/font/google";
 import Script from "next/script";
+import RouteCurtain from "@/components/RouteCurtain";
 import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           К содержимому
         </a>
         {children}
+        <RouteCurtain />
       </body>
     </html>
   );
