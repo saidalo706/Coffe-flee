@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { formatPhone, isValidUzPhone } from "@/lib/format";
+import { getInitData } from "./TelegramInit";
 
 export default function Feedback() {
   const [name, setName] = useState("");
@@ -21,7 +22,7 @@ export default function Feedback() {
       const res = await fetch("/api/feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, message, website: trap }),
+        body: JSON.stringify({ name, phone, message, website: trap, initData: getInitData() || undefined }),
       });
       if (!res.ok) throw new Error();
       setState("done");

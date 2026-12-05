@@ -1,9 +1,14 @@
 import { NextResponse } from "next/server";
+import { z } from "zod";
+import { answerQuestion } from "@/lib/assistant";
+import { clientIp, rateLimit } from "@/lib/ratelimit";
 
-// Временная заглушка. Настоящая логика (БД → LLM) — этап 5.
+const Body = z.object({ message: z.string().trim().min(1).max(500), sessionId: z.string().min(8).max(64) });
+
 export async function POST(req: Request) {
-  const body = await req.json().catch(() => null);
-  const message = typeof body?.message === "string" ? body.message.trim() : "";
-  if (!message) return NextResponse.json({ error: "empty" }, { status: 400 });
-  return NextResponse.json({ answer: "Ассистент скоро заработает полностью. А пока позвоните нам: +998 71 200 12 34." });
+  const parsed = Body.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return NextResponse.json({ error: "invalid" }, { status: 400 });
+  if (!rateLimit(`chat:${clientIp(req)}`, 20, 10 * 60_000)) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+  const r = await answerQuestion(parsed.data.message, parsed.data.sessionId);
+  return NextResponse.json({ answer: r.answer, source: r.source });
 }

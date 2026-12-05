@@ -7,15 +7,19 @@ import Menu from "@/components/Menu";
 import Process from "@/components/Process";
 import Story from "@/components/Story";
 import Visit from "@/components/Visit";
-import { defaultContent as c, defaultMenu } from "@/lib/content";
+import { db } from "@/lib/db";
+import TelegramInit from "@/components/TelegramInit";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const [c, menu] = await Promise.all([db().getContent(), db().getMenu()]);
   return (
     <>
       <Header name={c.name} phone={c.phones[1]} />
       <main>
         <Hero title={c.heroTitle} text={c.heroText} />
-        <Menu categories={defaultMenu} />
+        <Menu categories={menu} />
         <Story paragraphs={c.story} />
         <Process />
         <Visit content={c} />
@@ -23,6 +27,7 @@ export default function Home() {
       </main>
       <Footer name={c.name} instagram={c.instagram} />
       <Assistant />
+      <TelegramInit />
     </>
   );
 }
