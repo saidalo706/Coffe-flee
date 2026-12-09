@@ -52,6 +52,7 @@ function fresh(): Data {
       question: q.question,
       questionNorm: normalizeQuestion(q.question),
       answer: q.answer,
+      keywords: q.keywords,
       source: "admin",
       hits: 0,
       createdAt: now(),
@@ -174,15 +175,16 @@ export const fileStore: Store = {
 
   async listQa() {
     return load()
-      .qa.slice()
+      .qa.map((q) => ({ ...q, keywords: q.keywords ?? [] }))
       .sort((a, b) => b.id - a.id);
   },
   async saveQa(q) {
     return tx((d) => {
       const norm = normalizeQuestion(q.question);
+      const kw = (q.keywords ?? []).map((k) => k.trim()).filter(Boolean);
       const ex = q.id ? d.qa.find((k) => k.id === q.id) : undefined;
       if (ex) {
-        Object.assign(ex, { question: q.question, questionNorm: norm, answer: q.answer, source: q.source, updatedAt: now() });
+        Object.assign(ex, { question: q.question, questionNorm: norm, answer: q.answer, keywords: kw, source: q.source, updatedAt: now() });
         return ex;
       }
       const row: Qa = {
@@ -190,6 +192,7 @@ export const fileStore: Store = {
         question: q.question,
         questionNorm: norm,
         answer: q.answer,
+        keywords: kw,
         source: q.source,
         hits: 0,
         createdAt: now(),

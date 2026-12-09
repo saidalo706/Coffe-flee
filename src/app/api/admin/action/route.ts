@@ -40,6 +40,7 @@ const Action = z.discriminatedUnion("type", [
     id: id.optional(),
     question: z.string().trim().min(2).max(300),
     answer: z.string().trim().min(1).max(1500),
+    keywords: z.array(z.string().trim().min(1).max(40)).max(30).optional(),
   }),
   z.object({ type: z.literal("deleteQa"), id }),
   z.object({ type: z.literal("updateMessage"), id, text: z.string().trim().min(1).max(2000) }),
@@ -75,7 +76,7 @@ export async function POST(req: Request) {
       await s.deleteItem(a.id);
       break;
     case "saveQa":
-      await s.saveQa({ id: a.id, question: a.question, answer: a.answer, source: "admin" });
+      await s.saveQa({ id: a.id, question: a.question, answer: a.answer, keywords: a.keywords, source: "admin" });
       break;
     case "deleteQa":
       await s.deleteQa(a.id);

@@ -13,7 +13,8 @@
     "test:e2e": "playwright test",
     "tg:setup": "tsx --env-file=.env.local scripts/telegram-setup.ts",
     "db:clean": "tsx --env-file=.env.local scripts/reset-test-data.ts",
-    "db:seed-menu": "tsx --env-file=.env.local scripts/seed-menu.ts"
+    "db:seed-menu": "tsx --env-file=.env.local scripts/seed-menu.ts",
+    "db:seed-qa": "tsx --env-file=.env.local scripts/seed-qa.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

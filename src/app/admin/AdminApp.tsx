@@ -402,26 +402,36 @@ function ItemRow({ item, catId, run }: { item: Data["menu"][number]["items"][num
 
 function QaTab({ qa, run }: { qa: Qa[]; run: Run }) {
   const [q, setQ] = useState(""),
-    [a, setA] = useState("");
+    [a, setA] = useState(""),
+    [k, setK] = useState("");
   return (
     <div className="space-y-6">
       <h2 className="font-display text-2xl font-bold">Вопросы и ответы</h2>
       <p className="text-ink/70">
         Ассистент сначала ищет ответ здесь. Если не нашёл, отвечает ИИ и сохраняет пару с пометкой «агент». Проверьте такие ответы и
-        поправьте.
+        поправьте. Ключевые слова и теги помогают найти ответ, когда вопрос задан иначе: перечислите их через запятую, например «wi-fi,
+        вайфай, интернет».
       </p>
       <form
         className="grid gap-2 rounded-2xl border border-ink/15 bg-white p-4"
         onSubmit={async (e) => {
           e.preventDefault();
-          if (await run({ type: "saveQa", question: q, answer: a })) {
+          if (await run({ type: "saveQa", question: q, answer: a, keywords: splitKeywords(k) })) {
             setQ("");
             setA("");
+            setK("");
           }
         }}
       >
         <input className={inp} placeholder="Вопрос" aria-label="Новый вопрос" value={q} onChange={(e) => setQ(e.target.value)} />
         <textarea className={inp} rows={2} placeholder="Ответ" aria-label="Новый ответ" value={a} onChange={(e) => setA(e.target.value)} />
+        <input
+          className={inp}
+          placeholder="Ключевые слова через запятую (необязательно)"
+          aria-label="Новые ключевые слова"
+          value={k}
+          onChange={(e) => setK(e.target.value)}
+        />
         <button className={`${btn} justify-self-start`}>Добавить пару</button>
       </form>
       <ul className="space-y-3">
@@ -432,9 +442,16 @@ function QaTab({ qa, run }: { qa: Qa[]; run: Run }) {
     </div>
   );
 }
+const splitKeywords = (s: string) =>
+  s
+    .split(/[,;]/)
+    .map((t) => t.trim())
+    .filter(Boolean);
+
 function QaRow({ x, run }: { x: Qa; run: Run }) {
   const [q, setQ] = useState(x.question),
-    [a, setA] = useState(x.answer);
+    [a, setA] = useState(x.answer),
+    [k, setK] = useState((x.keywords ?? []).join(", "));
   return (
     <li className="grid gap-2 rounded-2xl border border-ink/15 bg-white p-4">
       <div className="flex items-center justify-between text-xs text-ink/60">
@@ -445,8 +462,15 @@ function QaRow({ x, run }: { x: Qa; run: Run }) {
       </div>
       <input className={inp} aria-label="Вопрос" value={q} onChange={(e) => setQ(e.target.value)} />
       <textarea className={inp} rows={2} aria-label="Ответ" value={a} onChange={(e) => setA(e.target.value)} />
+      <input
+        className={inp}
+        placeholder="Ключевые слова через запятую"
+        aria-label="Ключевые слова"
+        value={k}
+        onChange={(e) => setK(e.target.value)}
+      />
       <div className="flex gap-2">
-        <button className={btnGhost} onClick={() => run({ type: "saveQa", id: x.id, question: q, answer: a })}>
+        <button className={btnGhost} onClick={() => run({ type: "saveQa", id: x.id, question: q, answer: a, keywords: splitKeywords(k) })}>
           Сохранить
         </button>
         <button className={btnDanger} onClick={() => confirm("Удалить пару?") && run({ type: "deleteQa", id: x.id }, "Удалено")}>

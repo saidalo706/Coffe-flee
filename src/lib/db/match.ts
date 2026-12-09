@@ -43,3 +43,33 @@ export function bestMatch<T extends { questionNorm: string }>(norm: string, item
   }
   return best && best.score >= MATCH_THRESHOLD ? best : null;
 }
+
+const stem = (w: string) => (w.length <= 4 ? w : w.slice(0, Math.max(4, w.length - 2)));
+
+/** Сколько слов ключевых фраз встретилось в вопросе. Фраза засчитывается, только если в вопросе есть все её слова. */
+export function keywordScore(norm: string, keywords: string[]): number {
+  const words = norm.split(" ").filter(Boolean);
+  let score = 0;
+  for (const kw of keywords) {
+    const parts = normalizeQuestion(kw).split(" ").filter(Boolean);
+    if (!parts.length) continue;
+    const ok = parts.every((p) => words.some((w) => (p.length <= 4 ? w === p : w.startsWith(stem(p)))));
+    if (ok) score += parts.length;
+  }
+  return score;
+}
+
+/** Поиск пары: сначала похожий вопрос, затем по ключевым словам и тегам. */
+export function matchQa<T extends { questionNorm: string; keywords?: string[] }>(
+  norm: string,
+  items: T[],
+): { item: T; score: number } | null {
+  const byQuestion = bestMatch(norm, items);
+  if (byQuestion) return byQuestion;
+  let best: { item: T; score: number } | null = null;
+  for (const item of items) {
+    const score = keywordScore(norm, item.keywords ?? []);
+    if (score > 0 && (!best || score > best.score)) best = { item, score };
+  }
+  return best;
+}

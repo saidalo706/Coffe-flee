@@ -5,6 +5,7 @@ export type Qa = {
   question: string;
   questionNorm: string;
   answer: string;
+  keywords: string[];
   source: "admin" | "agent";
   hits: number;
   createdAt: string;
@@ -49,7 +50,7 @@ export interface Store {
   deleteItem(id: number): Promise<void>;
 
   listQa(): Promise<Qa[]>;
-  saveQa(q: { id?: number; question: string; answer: string; source: "admin" | "agent" }): Promise<Qa>;
+  saveQa(q: { id?: number; question: string; answer: string; keywords?: string[]; source: "admin" | "agent" }): Promise<Qa>;
   deleteQa(id: number): Promise<void>;
   hitQa(id: number): Promise<void>;
 

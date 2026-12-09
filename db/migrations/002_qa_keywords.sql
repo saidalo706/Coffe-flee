@@ -1,0 +1,1 @@
+ALTER TABLE qa ADD COLUMN IF NOT EXISTS keywords text[] NOT NULL DEFAULT '{}';

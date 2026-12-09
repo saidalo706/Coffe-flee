@@ -28,6 +28,7 @@ test.describe("ответы по меню", () => {
     expect(answerFromMenu("есть безглютеновые десерты?", defaultMenu)).toBeNull();
     expect(answerFromMenu("во сколько вы открыты", defaultMenu)).toBeNull();
     expect(answerFromMenu("Посоветуй, какой кофе взять к чизкейку", defaultMenu)).toBeNull();
+    expect(answerFromMenu("Чем отличается раф от латте?", defaultMenu)).toBeNull();
   });
 
   test("в меню не менее 7 разделов и 50 позиций, все цены целые в сумах", () => {
@@ -49,5 +50,46 @@ test.describe("API ассистента", () => {
     ).json();
     expect(other.source).toBe("agent");
     expect(other.answer).toContain("Тестовый ответ агента");
+  });
+});
+
+import { keywordScore, matchQa, normalizeQuestion } from "../src/lib/db/match";
+import { seedQa } from "../src/lib/db/seed";
+import { smallTalk } from "../src/lib/smalltalk";
+
+test.describe("обычные реплики и ключевые слова", () => {
+  test("приветствие, как дела, спасибо, пока", () => {
+    expect(smallTalk("Привет", "AMBER COFFEE")).toContain("Здравствуйте");
+    expect(smallTalk("привет, как дела?", "AMBER COFFEE")).toMatch(/Здравствуйте.*хорошо/);
+    expect(smallTalk("Как дела", "AMBER COFFEE")).toContain("хорошо");
+    expect(smallTalk("спасибо большое!", "AMBER COFFEE")).toContain("Пожалуйста");
+    expect(smallTalk("пока", "AMBER COFFEE")).toContain("До встречи");
+    expect(smallTalk("кто ты?", "AMBER COFFEE")).toContain("ассистент");
+  });
+
+  test("вопрос по делу после приветствия не считается болтовнёй", () => {
+    expect(smallTalk("привет, сколько стоит капучино", "AMBER COFFEE")).toBeNull();
+    expect(smallTalk("как дела с доставкой кофе", "AMBER COFFEE")).toBeNull();
+  });
+
+  test("поиск пары по ключевым словам и тегам", () => {
+    const qa = seedQa.map((s, i) => ({ id: i, questionNorm: normalizeQuestion(s.question), keywords: s.keywords, answer: s.answer }));
+    const find = (m: string) => matchQa(normalizeQuestion(m), qa)?.item.answer ?? "";
+    expect(find("до скольки сегодня работаете")).toContain("08:00");
+    expect(find("подскажите как доехать до вас")).toContain("Шахрисабз");
+    expect(find("есть инста?")).toContain("@amber.coffee");
+    expect(find("а свежий кофе у вас")).toContain("каждое утро");
+    expect(keywordScore(normalizeQuestion("овсяное молоко есть"), ["овсяное молоко"])).toBe(2);
+    expect(keywordScore(normalizeQuestion("молоко есть"), ["овсяное молоко"])).toBe(0);
+  });
+
+  test("API: привет и вопрос по тегу", async ({ request }) => {
+    const hi = await (await request.post("/api/chat", { data: { message: "Привет", sessionId: "e2e-talk-0001" } })).json();
+    expect(hi.source).toBe("chat");
+    const hours = await (
+      await request.post("/api/chat", { data: { message: "до скольки вы работаете?", sessionId: "e2e-talk-0001" } })
+    ).json();
+    expect(hours.source).toBe("db");
+    expect(hours.answer).toContain("23:00");
   });
 });

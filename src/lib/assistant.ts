@@ -1,10 +1,11 @@
 import { askLLM } from "./ai";
 import { db } from "./db";
-import { bestMatch, normalizeQuestion } from "./db/match";
+import { bestMatch, matchQa, normalizeQuestion } from "./db/match";
 import { formatPhone, formatUzs } from "./format";
 import { answerFromMenu } from "./menu-answer";
+import { smallTalk } from "./smalltalk";
 
-export type AssistantResult = { answer: string; source: "db" | "menu" | "agent" | "fallback"; qaId: number | null };
+export type AssistantResult = { answer: string; source: "db" | "menu" | "chat" | "agent" | "fallback"; qaId: number | null };
 
 async function buildSystemPrompt(): Promise<string> {
   const [c, menu] = await Promise.all([db().getContent(), db().getMenu()]);
@@ -35,7 +36,7 @@ async function fallbackAnswer(): Promise<string> {
 }
 
 /**
- * Порядок ответа: Q&A из админки → меню (продукты, цены из базы) → прежние ответы агента → LLM.
+ * Порядок ответа: Q&A из админки (вопрос и ключевые слова) → обычные реплики → меню (продукты, цены из базы) → прежние ответы агента → LLM.
  * Новый ответ агента сохраняется в базу как пара вопрос-ответ.
  */
 export async function answerQuestion(message: string, sessionId: string): Promise<AssistantResult> {
@@ -46,13 +47,18 @@ export async function answerQuestion(message: string, sessionId: string): Promis
 
   let result: AssistantResult | null = null;
 
-  const adminHit = bestMatch(
+  const adminHit = matchQa(
     norm,
     qa.filter((q) => q.source === "admin"),
   );
   if (adminHit) {
     await store.hitQa(adminHit.item.id);
     result = { answer: adminHit.item.answer, source: "db", qaId: adminHit.item.id };
+  }
+
+  if (!result) {
+    const talk = smallTalk(message, (await store.getContent()).name);
+    if (talk) result = { answer: talk, source: "chat", qaId: null };
   }
 
   if (!result) {

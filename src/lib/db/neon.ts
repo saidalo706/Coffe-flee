@@ -29,10 +29,11 @@ function ensureSeed() {
     const [{ k }] = await q("SELECT count(*)::int AS k FROM qa");
     if (k === 0)
       for (const s of seedQa)
-        await q("INSERT INTO qa(question,question_norm,answer,source) VALUES ($1,$2,$3,'admin')", [
+        await q("INSERT INTO qa(question,question_norm,answer,keywords,source) VALUES ($1,$2,$3,$4,'admin')", [
           s.question,
           normalizeQuestion(s.question),
           s.answer,
+          s.keywords,
         ]);
   })());
 }
@@ -43,6 +44,7 @@ const qaRow = (r: any): Qa => ({
   question: r.question,
   questionNorm: r.question_norm,
   answer: r.answer,
+  keywords: r.keywords ?? [],
   source: r.source,
   hits: r.hits,
   createdAt: new Date(r.created_at).toISOString(),
@@ -143,21 +145,20 @@ export const neonStore: Store = {
   },
   async saveQa(x) {
     const norm = normalizeQuestion(x.question);
+    const kw = (x.keywords ?? []).map((k) => k.trim()).filter(Boolean);
     if (x.id) {
-      const r = await q("UPDATE qa SET question=$2,question_norm=$3,answer=$4,source=$5,updated_at=now() WHERE id=$1 RETURNING *", [
-        x.id,
-        x.question,
-        norm,
-        x.answer,
-        x.source,
-      ]);
+      const r = await q(
+        "UPDATE qa SET question=$2,question_norm=$3,answer=$4,source=$5,keywords=$6,updated_at=now() WHERE id=$1 RETURNING *",
+        [x.id, x.question, norm, x.answer, x.source, kw],
+      );
       if (r[0]) return qaRow(r[0]);
     }
-    const [r] = await q("INSERT INTO qa(question,question_norm,answer,source) VALUES ($1,$2,$3,$4) RETURNING *", [
+    const [r] = await q("INSERT INTO qa(question,question_norm,answer,source,keywords) VALUES ($1,$2,$3,$4,$5) RETURNING *", [
       x.question,
       norm,
       x.answer,
       x.source,
+      kw,
     ]);
     return qaRow(r);
   },
