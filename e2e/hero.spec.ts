@@ -51,7 +51,7 @@ test("переход на страницу меню через шторку", as
 
 test("меню: карусель разделов на главной выбирает вкладку, на /menu есть поле разделов", async ({ page }) => {
   await page.goto("/");
-  const canvas = page.locator("#menu canvas");
+  const canvas = page.locator("section:has(ul.sr-only) canvas");
   await expect(canvas).toHaveCount(1);
   await page.evaluate(() => (location.hash = "#menu-cat-3"));
   await expect(page.getByRole("tab", { name: "Выпечка" })).toHaveAttribute("aria-selected", "true");

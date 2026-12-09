@@ -2,6 +2,7 @@ import Assistant from "@/components/Assistant";
 import Feedback from "@/components/Feedback";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import CategoryGallery from "@/components/CategoryGallery";
 import Hero from "@/components/Hero";
 import Menu from "@/components/Menu";
 import Process from "@/components/Process";
@@ -25,6 +26,7 @@ export default async function Home() {
       <Header name={c.name} phone={c.phones[1]} />
       <main id="main">
         <Hero title={c.heroTitle} text={c.heroText} />
+        <CategoryGallery categories={menu} />
         <Menu categories={menu} />
         <Story paragraphs={c.story} />
         <Process />
