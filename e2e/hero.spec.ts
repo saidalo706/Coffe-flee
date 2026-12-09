@@ -70,3 +70,23 @@ test("стопка карточек: четыре набора с ценами �
   await expect(picks).toContainText("сум");
   await expect(picks).not.toContainText("$");
 });
+
+test("чат: колесо прокручивает переписку, а не страницу", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Открыть ассистента" }).click();
+  const input = page.getByPlaceholder("Напишите вопрос");
+  for (let i = 0; i < 6; i++) {
+    await input.fill("привет");
+    await input.press("Enter");
+    await page.waitForTimeout(250);
+  }
+  const log = page.locator("[aria-live=polite][data-lenis-prevent]");
+  await expect.poll(() => log.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  await page.waitForTimeout(800);
+  const before = await page.evaluate(() => window.scrollY);
+  await log.hover();
+  await page.mouse.wheel(0, -300);
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
+  expect(await log.evaluate((el) => el.scrollTop)).toBeLessThan(await log.evaluate((el) => el.scrollHeight - el.clientHeight));
+});

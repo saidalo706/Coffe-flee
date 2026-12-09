@@ -22,11 +22,12 @@ export default function Assistant() {
   const [msgs, setMsgs] = useState<Msg[]>([
     { id: 0, role: "assistant", text: "Здравствуйте! Я помогу с меню, часами работы и адресом. О чём расскажать?" },
   ]);
-  const end = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    end.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    const el = list.current;
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   }, [msgs, busy, open]);
   useEffect(() => {
     if (open) inputRef.current?.focus();
@@ -82,7 +83,7 @@ export default function Assistant() {
               </button>
             </header>
 
-            <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
+            <div ref={list} data-lenis-prevent className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4" aria-live="polite">
               {msgs.map((m) => (
                 <motion.div
                   key={m.id}
@@ -122,7 +123,6 @@ export default function Assistant() {
                   ))}
                 </div>
               )}
-              <div ref={end} />
             </div>
 
             <form
