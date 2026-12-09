@@ -98,6 +98,9 @@ export function answerFromMenu(message: string, menu: MenuCategory[]): string | 
   const all = menu.flatMap((c) => c.items.map((i) => ({ item: i, cat: c })));
   const asksPrice = /сколько|цен|стоит|стоим|почем|прайс/.test(norm);
 
+  // Вопрос на подбор или сочетание («что взять к чизкейку») — это совет, не справка по меню.
+  const asksAdvice = /посоветуй|порекоменд|подойд|сочета|с чем|к чему|что взять к|лучше взять|чем запить/.test(norm);
+
   // 1. Конкретные позиции: берём лучшие совпадения по названию.
   const scored = all
     .map((x) => {
@@ -127,6 +130,8 @@ export function answerFromMenu(message: string, menu: MenuCategory[]): string | 
       )
       .join("\n\n");
   }
+
+  if (top.length && asksAdvice && !asksPrice) return null;
 
   if (top.length) {
     if (top.length === 1) {

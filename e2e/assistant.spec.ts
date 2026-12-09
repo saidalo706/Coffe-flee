@@ -27,6 +27,7 @@ test.describe("ответы по меню", () => {
     expect(answerFromMenu("как заваривать кофе дома", defaultMenu)).toBeNull();
     expect(answerFromMenu("есть безглютеновые десерты?", defaultMenu)).toBeNull();
     expect(answerFromMenu("во сколько вы открыты", defaultMenu)).toBeNull();
+    expect(answerFromMenu("Посоветуй, какой кофе взять к чизкейку", defaultMenu)).toBeNull();
   });
 
   test("в меню не менее 7 разделов и 50 позиций, все цены целые в сумах", () => {
