@@ -2,18 +2,21 @@ import { askLLM } from "./ai";
 import { db } from "./db";
 import { bestMatch, normalizeQuestion } from "./db/match";
 import { formatPhone, formatUzs } from "./format";
+import { answerFromMenu } from "./menu-answer";
 
-export type AssistantResult = { answer: string; source: "db" | "agent" | "fallback"; qaId: number | null };
-
-const NO_ANSWER = "Точно не скажу, лучше уточнить у администратора. Позвоните нам или оставьте сообщение внизу страницы.";
+export type AssistantResult = { answer: string; source: "db" | "menu" | "agent" | "fallback"; qaId: number | null };
 
 async function buildSystemPrompt(): Promise<string> {
   const [c, menu] = await Promise.all([db().getContent(), db().getMenu()]);
-  const menuText = menu.map((cat) => `${cat.name}: ${cat.items.map((i) => `${i.name} — ${formatUzs(i.priceUzs)}`).join("; ")}`).join("\n");
+  const menuText = menu
+    .map((cat) => `${cat.name}: ${cat.items.map((i) => `${i.name} — ${formatUzs(i.priceUzs)} (${i.description})`).join("; ")}`)
+    .join("\n");
   return [
-    `Ты ассистент кофейни «${c.name}» в Ташкенте. Отвечай кратко (до 3 предложений), дружелюбно и по делу, на языке вопроса (русский или узбекский).`,
-    "Используй только факты ниже. Цены называй только в сумах. Ничего не выдумывай: если фактов нет, ответь одним словом UNKNOWN.",
-    "Если вопрос не про кофейню, ответь одним словом OFFTOPIC.",
+    `Ты ассистент кофейни «${c.name}» в Ташкенте. Отвечай по существу, дружелюбно и конкретно на языке вопроса (русский или узбекский), 2–5 предложений.`,
+    "Вопросы о нашем меню, ценах, часах и адресе: используй только факты ниже, цены называй только в сумах.",
+    "Вопросы о кофе, чае, выпечке, подборе напитка, заваривании, сочетаниях и другие полезные вопросы: дай толковый практичный ответ с конкретикой, без воды и общих фраз.",
+    "Если вопрос про факт кофейни, которого нет в данных ниже (доставка, парковка, Wi-Fi, бронь и т. п.), честно скажи, что точно не знаешь, и предложи позвонить. Не выдумывай.",
+    "Если совсем нечего ответить, ответь одним словом UNKNOWN.",
     `Адрес: ${c.address}`,
     `Часы: ${c.hours.days}, ${c.hours.from}–${c.hours.to}`,
     `Телефоны: ${c.phones.map(formatPhone).join(", ")}`,
@@ -21,35 +24,67 @@ async function buildSystemPrompt(): Promise<string> {
   ].join("\n");
 }
 
-/** Q&A из админки → иначе агент (LLM) → ответ записывается в базу как новая пара. */
+/** Ответ, когда модель недоступна или не знает: полезные факты вместо отписки. */
+async function fallbackAnswer(): Promise<string> {
+  const c = await db().getContent();
+  return [
+    "Точного ответа у меня сейчас нет, но подскажу, что знаю наверняка.",
+    `Мы работаем ${c.hours.days.toLowerCase()} с ${c.hours.from} до ${c.hours.to}. Адрес: ${c.address}.`,
+    `Телефон: ${c.phones.map(formatPhone).join(", ")}. Про меню и цены спросите, например: «сколько стоит капучино» или «что из выпечки».`,
+  ].join("\n");
+}
+
+/**
+ * Порядок ответа: Q&A из админки → меню (продукты, цены из базы) → прежние ответы агента → LLM.
+ * Новый ответ агента сохраняется в базу как пара вопрос-ответ.
+ */
 export async function answerQuestion(message: string, sessionId: string): Promise<AssistantResult> {
   const store = db();
   await store.addMessage({ sessionId, role: "user", text: message });
   const norm = normalizeQuestion(message);
+  const qa = await store.listQa();
 
-  const hit = bestMatch(norm, await store.listQa());
-  let result: AssistantResult;
-  if (hit) {
-    await store.hitQa(hit.item.id);
-    result = { answer: hit.item.answer, source: "db", qaId: hit.item.id };
-  } else {
-    try {
-      const raw = await askLLM(await buildSystemPrompt(), message);
-      const token = raw.trim().toUpperCase();
-      if (token === "UNKNOWN" || token === "OFFTOPIC") {
-        result = {
-          answer: token === "OFFTOPIC" ? "Я отвечаю только на вопросы о кофейне: меню, часы, адрес. Спросите о них." : NO_ANSWER,
-          source: "fallback",
-          qaId: null,
-        };
-      } else {
-        const saved = await store.saveQa({ question: message.trim(), answer: raw.trim(), source: "agent" });
-        result = { answer: raw.trim(), source: "agent", qaId: saved.id };
-      }
-    } catch {
-      result = { answer: NO_ANSWER, source: "fallback", qaId: null };
+  let result: AssistantResult | null = null;
+
+  const adminHit = bestMatch(
+    norm,
+    qa.filter((q) => q.source === "admin"),
+  );
+  if (adminHit) {
+    await store.hitQa(adminHit.item.id);
+    result = { answer: adminHit.item.answer, source: "db", qaId: adminHit.item.id };
+  }
+
+  if (!result) {
+    const fromMenu = answerFromMenu(message, await store.getMenu());
+    if (fromMenu) result = { answer: fromMenu, source: "menu", qaId: null };
+  }
+
+  if (!result) {
+    const agentHit = bestMatch(
+      norm,
+      qa.filter((q) => q.source === "agent"),
+    );
+    if (agentHit) {
+      await store.hitQa(agentHit.item.id);
+      result = { answer: agentHit.item.answer, source: "db", qaId: agentHit.item.id };
     }
   }
+
+  if (!result) {
+    try {
+      const raw = (await askLLM(await buildSystemPrompt(), message)).trim();
+      if (raw.toUpperCase() === "UNKNOWN") {
+        result = { answer: await fallbackAnswer(), source: "fallback", qaId: null };
+      } else {
+        const saved = await store.saveQa({ question: message.trim(), answer: raw, source: "agent" });
+        result = { answer: raw, source: "agent", qaId: saved.id };
+      }
+    } catch {
+      result = { answer: await fallbackAnswer(), source: "fallback", qaId: null };
+    }
+  }
+
   await store.addMessage({ sessionId, role: "assistant", text: result.answer, qaId: result.qaId });
   return result;
 }
