@@ -48,3 +48,16 @@ test("переход на страницу меню через шторку", as
   await page.getByRole("link", { name: "На главную" }).first().click();
   await expect(page).toHaveURL(/\/$/);
 });
+
+test("меню: карусель разделов на главной выбирает вкладку, на /menu есть поле разделов", async ({ page }) => {
+  await page.goto("/");
+  const canvas = page.locator("#menu canvas");
+  await expect(canvas).toHaveCount(1);
+  await page.evaluate(() => (location.hash = "#menu-cat-3"));
+  await expect(page.getByRole("tab", { name: "Выпечка" })).toHaveAttribute("aria-selected", "true");
+
+  await page.goto("/menu");
+  await expect(page.getByRole("link", { name: /Эспрессо-бар/ })).toHaveAttribute("href", "#cat-1");
+  await expect(page.getByRole("button", { name: "Списком" })).toBeVisible();
+  await expect(page.locator("h1")).toHaveCount(1);
+});

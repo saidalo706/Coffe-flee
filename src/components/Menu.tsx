@@ -1,12 +1,34 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { formatUzs } from "@/lib/format";
 import type { MenuCategory } from "@/lib/content";
+import { categoryCaption, categoryPhoto } from "@/lib/menu-photos";
+import { ArcGallery, type ArcItem } from "@/components/ui/arc-gallery";
 
 export default function Menu({ categories }: { categories: MenuCategory[] }) {
   const [active, setActive] = useState(categories[0]?.id);
   const current = categories.find((c) => c.id === active) ?? categories[0];
+
+  const arcItems = useMemo<ArcItem[]>(
+    () => categories.map((c, i) => ({ image: categoryPhoto(c, i), title: c.name, caption: categoryCaption(c), href: `#menu-cat-${c.id}` })),
+    [categories],
+  );
+
+  // Выбор раздела в карусели меняет вкладку и прокручивает к списку.
+  useEffect(() => {
+    const pick = () => {
+      const m = window.location.hash.match(/^#menu-cat-(\d+)$/);
+      if (!m) return;
+      setActive(Number(m[1]));
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+      document.getElementById("menu-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    pick();
+    window.addEventListener("hashchange", pick);
+    return () => window.removeEventListener("hashchange", pick);
+  }, []);
+
   if (!current) return null;
 
   return (
@@ -16,7 +38,26 @@ export default function Menu({ categories }: { categories: MenuCategory[] }) {
       </h2>
       <p className="mt-3 max-w-lg text-ink/75">Цены указаны в сумах. Молоко можно заменить на овсяное или миндальное, это 4 000 сум.</p>
 
-      <div role="tablist" aria-label="Категории меню" className="mt-10 flex flex-wrap gap-2">
+      <ArcGallery
+        items={arcItems}
+        accent="#FFD27A"
+        ink="rgba(234,240,238,0.75)"
+        titleWeight={700}
+        captionWeight={400}
+        captureWheel={false}
+        height="h-[78svh] min-h-[30rem]"
+        className="mt-10 bg-roast text-milk"
+        cursor={
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-saffron text-xs font-bold text-ink">Открыть</span>
+        }
+      >
+        <p className="absolute inset-x-0 top-0 px-5 pt-7 text-sm text-milk/70 md:px-8">
+          Выберите раздел. <span className="pointer-coarse:hidden">Листайте колесом вбок или перетаскивайте.</span>
+          <span className="hidden pointer-coarse:inline">Листайте пальцем.</span>
+        </p>
+      </ArcGallery>
+
+      <div id="menu-tabs" role="tablist" aria-label="Категории меню" className="mt-10 flex scroll-mt-20 flex-wrap gap-2">
         {categories.map((c) => {
           const on = c.id === current.id;
           return (

@@ -3,6 +3,7 @@ import Link from "next/link";
 import Assistant from "@/components/Assistant";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import MenuScatter from "@/components/MenuScatter";
 import MobileCallBar from "@/components/MobileCallBar";
 import SmoothScroll from "@/components/SmoothScroll";
 import TelegramInit from "@/components/TelegramInit";
@@ -41,14 +42,14 @@ export default async function MenuPage() {
   return (
     <>
       <Header name={c.name} phone={c.phones[1] ?? c.phones[0]} home={false} />
-      <main id="main" className="mx-auto w-full max-w-4xl px-5 pb-24 pt-32">
-        <h1 className="text-[clamp(2.4rem,6vw,4.4rem)]">Меню</h1>
-        <p className="mt-4 max-w-xl text-lg text-ink/80">
+      <MenuScatter categories={menu} />
+      <main id="main" className="mx-auto w-full max-w-4xl px-5 pb-24 pt-16">
+        <p className="max-w-xl text-lg text-ink/80">
           Все позиции с описаниями. Цены указаны в сумах. Молоко можно заменить на овсяное или миндальное, это 4 000 сум.
         </p>
         {menu.map((cat) => (
           <section key={cat.id} aria-labelledby={`cat-${cat.id}`} className="mt-14">
-            <h2 id={`cat-${cat.id}`} className="text-3xl">
+            <h2 id={`cat-${cat.id}`} className="scroll-mt-24 text-3xl">
               {cat.name}
             </h2>
             <ul className="mt-5 divide-y divide-ink/15 border-y border-ink/15">

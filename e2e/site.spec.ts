@@ -9,7 +9,7 @@ test("главная: hero, меню и цены в сумах", async ({ page }
   await expect(page.locator("video[poster]").first()).toHaveAttribute("src", "/video/hero.mp4");
   await page.getByRole("tab", { name: "Выпечка" }).click();
   await expect(page.getByText("Самса с сыром")).toBeVisible();
-  await expect(page.getByText("15 000 сум")).toBeVisible();
+  await expect(page.getByRole("tabpanel").getByText("15 000 сум")).toBeVisible();
 });
 
 test("телефон в формате +998", async ({ page }) => {
