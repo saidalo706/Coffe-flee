@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import CategoryGallery from "@/components/CategoryGallery";
 import Hero from "@/components/Hero";
 import Menu from "@/components/Menu";
+import Picks from "@/components/Picks";
 import Process from "@/components/Process";
 import Story from "@/components/Story";
 import Visit from "@/components/Visit";
@@ -28,6 +29,7 @@ export default async function Home() {
         <Hero title={c.heroTitle} text={c.heroText} />
         <CategoryGallery categories={menu} />
         <Menu categories={menu} />
+        <Picks categories={menu} />
         <Story paragraphs={c.story} />
         <Process />
         <Visit content={c} />

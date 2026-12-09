@@ -61,3 +61,12 @@ test("меню: карусель разделов на главной выбир
   await expect(page.getByRole("button", { name: "Списком" })).toBeVisible();
   await expect(page.locator("h1")).toHaveCount(1);
 });
+
+test("стопка карточек: четыре набора с ценами в сумах", async ({ page }) => {
+  await page.goto("/");
+  const picks = page.locator("#picks");
+  await expect(picks.locator("[data-pick]")).toHaveCount(4);
+  await expect(picks.getByRole("heading", { name: "Вечер" })).toBeVisible();
+  await expect(picks).toContainText("сум");
+  await expect(picks).not.toContainText("$");
+});
